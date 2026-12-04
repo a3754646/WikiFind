@@ -1,0 +1,148 @@
+[
+  {
+    "query": "Electronic screen which is used for a single purpose and embedded in a larger system",
+    "relevant": {
+      "Flat-panel display": 3,
+      "OLED": 1,
+      "Touchscreen": 2,
+      "Video Wall": 1,
+      "Radar Display": 1,
+      "Electronic visual display": 2
+    }
+  },
+  {
+    "query": "Device which can receive satellite, cable, and terrestrial television",
+    "relevant": {
+      "Unibox": 3,
+      "Set-top box": 2
+    }
+  },
+  {
+    "query": "Place where car controls are",
+    "relevant": {
+      "Dashboard": 3,
+      "Automotive head unit": 1,
+      "Android Auto": 1,
+      "CarPlay": 1
+    }
+  },
+  {
+    "query": "Thing which cables plug into on a motherboard",
+    "relevant": {
+      "Pin header": 3,
+      "Blind mate connector": 1
+    }
+  },
+  {
+    "query": "Device which home theater systems plug into",
+    "relevant": {
+      "AV receiver": 3,
+      "Audio power amplifier": 1
+    }
+  },
+  {
+    "query": "Cable used by a TV antenna",
+    "relevant": {
+      "Coaxial cable": 3,
+      "Electrical Cable": 1,
+      "Transmission Line": 1
+    }
+  },
+  {
+    "query": "Device that plugs into a wall and charges an electronic",
+    "relevant": {
+      "Battery charger": 3,
+      "AC Adapter": 3
+    }
+  },
+  {
+    "query": "Device that uses ultraviolet light to attract and kill insects",
+    "relevant": {
+      "Bug zapper": 3
+    }
+  },
+  {
+    "query": "Electronic device used by parents to remotely listen to their sleeping infant",
+    "relevant": {
+      "Baby monitor": 3
+    }
+  },
+  {
+    "query": "Wearable digital timepiece with buttons for performing mathematical calculations",
+    "relevant": {
+      "Calculator watch": 3
+    }
+  },
+  {
+    "query": "Portable device used to record video and sound",
+    "relevant": {
+      "Camcorder": 3
+    }
+  },
+  {
+    "query": "Vacuum tube that uses an electron beam to display images on a screen",
+    "relevant": {
+      "Cathode ray tube": 3
+    }
+  },
+  {
+    "query": "Device that increases the strength of audio signals to drive loudspeakers",
+    "relevant": {
+      "Audio power amplifier": 3
+    }
+  },
+  {
+    "query": "Optical storage medium that uses a blue violet laser to read data",
+    "relevant": {
+      "Blu-ray": 3
+    }
+  },
+  {
+    "query": "System that extracts heat from outdoor air to warm a building",
+    "relevant": {
+      "Air source heat pump": 3
+    }
+  },
+  {
+    "query": "Device that uses a laser to read music stored on optical discs",
+    "relevant": {
+      "CD player": 3
+    }
+  },
+  {
+    "query": "Chemical spray used to remove dirt and oxidation from electrical connections",
+    "relevant": {
+      "Contact cleaner": 3
+    }
+  },
+  {
+    "query": "Sound system consisting of five primary speakers and one subwoofer",
+    "relevant": {
+      "5.1 surround sound": 3
+    }
+  },
+  {
+    "query": "Handheld dual band two way radio used for amateur communication",
+    "relevant": {
+      "Baofeng UV-5R": 3
+    }
+  },
+  {
+    "query": "Electronic system installed in a car dashboard for music and entertainment",
+    "relevant": {
+      "Automotive head unit": 3
+    }
+  },
+  {
+    "query": "Technology that uses electron spin in addition to electric charge",
+    "relevant": {
+      "Spintronics": 3
+    }
+  },
+  {
+    "query": "Technology that uses ultracold atoms to create circuits similar to electronic circuits",
+    "relevant": {
+      "Atomtronics": 3
+    }
+  }
+]
