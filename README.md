@@ -1,25 +1,77 @@
 # WikiFind
-Project Title: WikiFind
 
-Team Members: Ian Livingston (iannl2), Aidan Sosnowski (aidanjs7), Mohamed Kaba (kaba3), Muhammad Rafay Salman(msalman5), SJ Heo (heo11), Shreyas Khati (sskhati2)
+WikiFind is a reverse Wikipedia search engine that identifies objects and concepts from descriptive queries rather than their names. It uses an inverted index and Okapi BM25 to rank relevant articles. The included dataset contains 780 Wikipedia articles.
 
-Project Coordinator: Ian Livingston (iannl2)
+## Team
 
-Dependencies:
-```sh
-pip install nltk
+Ian Livingston (iannl2, coordinator), Aidan Sosnowski (aidanjs7), Mohamed Kaba (kaba3), Muhammad Rafay Salman (msalman5), SJ Heo (heo11), Shreyas Khati (sskhati2).
+
+## Installation and usage
+
+Open a terminal in the WikiFind project folder. Python 3.10+ is recommended.
+
+```bash
+python -m pip install nltk requests
+python index.py build
+python demo_bm25.py
 ```
 
-Project Description:
+The build command creates `wikifind_index.json.gz` from the included dataset. Enter a description at the prompt. WikiFind returns up to ten ranked articles with their titles, BM25 scores, document IDs, categories and Wikipedia URLs. Type `exit` to quit. Rebuild the index whenever the dataset or preprocessing changes.
 
-Traditional search engines work best when users already know the correct keyword or name of what they are searching for. However, users often recognize an object or understand what it does without knowing what it is called.
+### Example queries
 
-The tool we develop will automatically construct searchable collections and vital articles on Wikipedia to compute their scores and rank candidate entities in order to help users find the key objects that match their defining characteristics. The focus will be on the characteristics of the object or idea instead of its name. For instance, “cooking device with horizontal rods” should return “grill”.
+| Query | Expected article |
+|---|---|
+| A device that attracts flying insects using light | Bug zapper |
+| A device that lets parents hear a sleeping infant from another room | Baby monitor |
+| A watch that can do arithmetic | Calculator watch |
 
-This creates a difficult search problem because the user cannot enter the correct keyword. We will address this problem by allowing users to search using descriptions and characteristics instead of names.
+## Implementation
 
-Traditional Wikipedia or search-engine searches are mainly keyword-based. For example, if someone already knows the word “caliper,” they can easily search for it. Our system will retrieve possible objects and rank them based on how well their descriptions match the user's characteristics. Unlike simply asking an LLM for an answer, our system will use an actual information retrieval pipeline, including an inverted index and BM25 ranking, so that results can be traced back to the source documents.
+1. **Data collection:** Collects Wikipedia article introductions through the MediaWiki API and stores them in JSON.
+2. **Preprocessing:** Cleans and tokenizes article text, removes stopwords and applies Porter stemming. Queries use the same tokenizer as the index.
+3. **Indexing:** Builds an inverted index containing term postings, frequencies and document statistics. Retrieves candidates matching query terms.
+4. **Ranking:** Okapi BM25 scores candidates using term frequency, inverse document frequency and document length normalization. The default ranking parameters are `k1=0.9` and `b=1.0`.
+5. **Search:** Displays the highest-scoring articles and links to Wikipedia.
 
-We will use python to collect the selected articles the (MediaWiki API), remove duplicate pages, and clean the article text. We will tokenize and normalize the text, then build an inverted index storing term frequencies and use BM 25 to rank articles based on the user’s description. To evaluate the tool, we will create some descriptive test queries with known correct outputs and measure their accuracy with Mean Reciprocal Rank.
+## Main files
 
-Our work will be fairly distributed among data collection, indexing, BM25 retrieval, evaluation, and interface implementation.
+| File | Purpose |
+|---|---|
+| `data_collection/collect_articles.py` | Collects Wikipedia articles. |
+| `data_collection/sample_articles.json` | Included article dataset. |
+| `wikifind/preprocessing.py`, `stopwords.txt` | Text cleaning, tokenization, stopword removal and stemming. |
+| `index.py` | Builds, saves and loads the inverted index; retrieves candidates. |
+| `bm25.py` | Computes BM25 scores and ranks documents. |
+| `demo_bm25.py` | Interactive terminal search interface. |
+| `evaluate_bm25.py` | Evaluates 15 development queries and supports parameter tuning. |
+| `evaluation/ndcg.py`, `evaluation/test_cases.json` | Evaluates ranked results using relevance judgments. |
+
+## Evaluation
+
+After building the index, run:
+
+```bash
+python evaluate_bm25.py --k1 0.9 --b 1.0
+python evaluation/ndcg.py --k 1 5 10
+```
+
+Results on the included 780-article dataset using the default tokenizer and ranking parameters:
+
+| Metric | Value |
+|---|---:|
+| Hit Rate@1 | 60.00% |
+| Hit Rate@5 | 80.00% |
+| Hit Rate@10 | 100.00% |
+| MRR@10 | 0.7280 |
+| nDCG@10 | 0.653 |
+| Precision@10 | 0.118 |
+| Recall@10 | 0.856 |
+
+The first four metrics use 15 development queries; the remaining metrics use 22 evaluation queries, including overlapping development queries. These results do not establish performance on unseen queries. To compare 25 parameter combinations, run `python evaluate_bm25.py --tune`.
+
+## Limitations
+
+Search is limited to the included Wikipedia articles. BM25 relies on matching terms and may struggle with synonyms or descriptions whose wording differs from the article text.
+
+For further details, see [BM25 documentation](bm25_README.md) and [data collection documentation](data_collection/README.md).
