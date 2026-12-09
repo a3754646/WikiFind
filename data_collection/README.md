@@ -58,7 +58,7 @@ Each article contains:
   targets; 1 remained empty and was removed.
 - Retained 495 unique existing articles and added 100 new articles discovered under
   Computer science and its subcategories.
-- Final sample: **595 articles**, with all five fields populated and no duplicate
+- Final sample: **780 articles**, with all five fields populated and no duplicate
   IDs, URLs, or titles.
 - Citation markers were removed from 2 existing articles. The original sample had
   no embedded external URLs in its text.
