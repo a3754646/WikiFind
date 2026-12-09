@@ -6,6 +6,14 @@ WikiFind is a reverse Wikipedia search engine that identifies objects and concep
 
 Ian Livingston (iannl2, coordinator), Aidan Sosnowski (aidanjs7), Mohamed Kaba (kaba3), Muhammad Rafay Salman (msalman5), SJ Heo (heo11), Shreyas Khati (sskhati2).
 
+## Contributions
+1. Data Collection (SJ & Mohamed)
+2. Text Preprocessing (Aidan)
+3. Inverted Index and Retrieval (Shreyas)
+4. BM25 Ranking (Muhammad Rafay)
+5. Evaluation and Experiments (Ian)
+
+
 ## Installation and usage
 
 Open a terminal in the WikiFind project folder. Python 3.10+ is recommended.
